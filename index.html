@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Invoice</title>
+    <meta name="description" content="Modern web development invoice template ready for PDF download.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <div class="page-container">
+        <!-- Action Bar (Hidden in PDF) -->
+        <div class="action-bar" id="action-bar">
+            <h2>Invoice Generator</h2>
+            <div class="action-buttons">
+                <button id="theme-btn" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    Toggle Dark Mode
+                </button>
+                <button id="download-btn" class="btn btn-primary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download as PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- The editable invoice (This will be converted to PDF) -->
+        <div class="invoice-container" id="invoice-preview">
+            
+            <div class="invoice-header">
+                <div class="brand">
+                    <div class="logo">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                    </div>
+                    <h1>NEXUS<span>DEV</span></h1>
+                </div>
+                <div class="invoice-title">
+                    <h2 class="gradient-text">INVOICE</h2>
+                    <p># INV-2026-049</p>
+                </div>
+            </div>
+
+            <div class="invoice-meta">
+                <div class="meta-block">
+                    <span class="meta-label">Date Issued</span>
+                    <span class="meta-value" contenteditable="true">April 14, 2026</span>
+                </div>
+                <div class="meta-block">
+                    <span class="meta-label">Due Date</span>
+                    <span class="meta-value" contenteditable="true">April 30, 2026</span>
+                </div>
+            </div>
+
+            <div class="billing-details">
+                <div class="billing-section">
+                    <h3>Billed By</h3>
+                    <p class="strong" contenteditable="true">Nexus Web Development</p>
+                    <p contenteditable="true">123 Tech Avenue</p>
+                    <p contenteditable="true">San Francisco, CA 94107</p>
+                    <p contenteditable="true">billing@nexusdev.io</p>
+                </div>
+                <div class="billing-section">
+                    <h3>Billed To</h3>
+                    <p class="strong" contenteditable="true">Acme Corporation</p>
+                    <p contenteditable="true">456 Enterprise Way</p>
+                    <p contenteditable="true">New York, NY 10001</p>
+                    <p contenteditable="true">accounts@acmecorp.com</p>
+                </div>
+            </div>
+
+            <div class="invoice-items">
+                <table id="items-table">
+                    <thead>
+                        <tr>
+                            <th class="col-desc">Description</th>
+                            <th class="col-qty">Hours/Qty</th>
+                            <th class="col-rate">Rate</th>
+                            <th class="col-total">Amount</th>
+                            <th class="col-action" data-html2canvas-ignore></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="col-desc" contenteditable="true">
+                                <div class="item-title">Custom Website Design</div>
+                                <div class="item-subtitle">UI/UX design for main landing pages</div>
+                            </td>
+                            <td class="col-qty text-center" contenteditable="true">15</td>
+                            <td class="col-rate text-right" contenteditable="true">$120.00</td>
+                            <td class="col-total text-right font-medium" contenteditable="true">$1,800.00</td>
+                            <td class="col-action" data-html2canvas-ignore>
+                                <button class="remove-btn" title="Remove Item">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-desc" contenteditable="true">
+                                <div class="item-title">Frontend Development</div>
+                                <div class="item-subtitle">React/Next.js implementation with animations</div>
+                            </td>
+                            <td class="col-qty text-center" contenteditable="true">40</td>
+                            <td class="col-rate text-right" contenteditable="true">$150.00</td>
+                            <td class="col-total text-right font-medium" contenteditable="true">$6,000.00</td>
+                            <td class="col-action" data-html2canvas-ignore>
+                                <button class="remove-btn" title="Remove Item">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="col-desc" contenteditable="true">
+                                <div class="item-title">Backend API Integration</div>
+                                <div class="item-subtitle">Stripe and Mailchimp integration endpoints</div>
+                            </td>
+                            <td class="col-qty text-center" contenteditable="true">8</td>
+                            <td class="col-rate text-right" contenteditable="true">$160.00</td>
+                            <td class="col-total text-right font-medium" contenteditable="true">$1,280.00</td>
+                            <td class="col-action" data-html2canvas-ignore>
+                                <button class="remove-btn" title="Remove Item">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="add-row-wrapper" data-html2canvas-ignore>
+                    <button class="add-row-btn" id="add-row-btn">+ Add Item</button>
+                </div>
+            </div>
+
+            <div class="invoice-summary">
+                <div class="payment-info">
+                    <h3>Payment Information</h3>
+                    <p><span class="label">Bank Transfer:</span> <span contenteditable="true">Chase Bank</span></p>
+                    <p><span class="label">Account Name:</span> <span contenteditable="true">Nexus Dev LLC</span></p>
+                    <p><span class="label">Account No:</span> <span contenteditable="true">**** **** 1234 5678</span></p>
+                    <p><span class="label">Routing:</span> <span contenteditable="true">021000021</span></p>
+                </div>
+                <div class="totals">
+                    <div class="total-line">
+                        <span>Subtotal</span>
+                        <span contenteditable="true">$9,080.00</span>
+                    </div>
+                    <div class="total-line">
+                        <span>Tax (0%)</span>
+                        <span contenteditable="true">$0.00</span>
+                    </div>
+                    <div class="total-line grand-total">
+                        <span>Total Due</span>
+                        <span class="gradient-text" contenteditable="true">$9,080.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="invoice-footer">
+                <p>Thank you for your business! Payment is due within 15 days.</p>
+                <div class="watermark">NEXUSDEV</div>
+            </div>
+
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

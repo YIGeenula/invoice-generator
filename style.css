@@ -1,0 +1,434 @@
+:root {
+    /* Light Theme */
+    --bg-page: #f8fafc;
+    --bg-invoice: #ffffff;
+    --text-main: #0f172a;
+    --text-muted: #64748b;
+    --accent-primary: #3b82f6;
+    --accent-secondary: #8b5cf6;
+    --border-color: #e2e8f0;
+    --table-header-bg: #f1f5f9;
+    --highlight-bg: #eff6ff;
+    --shadow-main: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    --radius: 12px;
+}
+
+[data-theme="dark"] {
+    /* Dark Theme */
+    --bg-page: #0f172a;
+    --bg-invoice: #1e293b;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-primary: #60a5fa;
+    --accent-secondary: #a78bfa;
+    --border-color: #334155;
+    --table-header-bg: #0f172a;
+    --highlight-bg: #1e293b; /* Subtle contrast */
+    --shadow-main: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+[contenteditable="true"] {
+    outline: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+[contenteditable="true"]:hover {
+    background-color: rgba(100, 116, 139, 0.1);
+}
+
+[contenteditable="true"]:focus {
+    background-color: rgba(100, 116, 139, 0.1);
+    box-shadow: 0 0 0 2px var(--accent-primary);
+}
+
+/* Application Layout */
+.page-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--bg-invoice);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-main);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    color: white;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px -3px rgba(59, 130, 246, 0.4);
+}
+
+.btn-secondary {
+    background: var(--table-header-bg);
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    background: var(--border-color);
+}
+
+/* Invoice Container */
+.invoice-container {
+    background: var(--bg-invoice);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-main);
+    padding: 50px;
+    position: relative;
+    overflow: hidden;
+}
+
+.invoice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
+
+.brand h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand h1 span {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.invoice-title {
+    text-align: right;
+}
+
+.invoice-title h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.invoice-title p {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.invoice-meta {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.meta-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.meta-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.meta-value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.billing-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+    padding: 25px;
+    background: var(--highlight-bg);
+    border-radius: var(--radius);
+    border-left: 4px solid var(--accent-primary);
+}
+
+.billing-section h3 {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.billing-section p {
+    margin-bottom: 4px;
+    color: var(--text-main);
+}
+
+.billing-section .strong {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 8px;
+}
+
+.invoice-items {
+    margin-bottom: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: var(--table-header-bg);
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    padding: 15px;
+    text-align: left;
+    border-bottom: 2px solid var(--border-color);
+}
+
+th:first-child { border-top-left-radius: 8px; }
+th:last-child { border-top-right-radius: 8px; }
+
+td {
+    padding: 20px 15px;
+    border-bottom: 1px solid var(--border-color);
+    vertical-align: top;
+}
+
+.col-qty, .col-rate, .col-total {
+    width: 15%;
+}
+
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.font-medium { font-weight: 600; }
+
+.item-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+}
+
+.item-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.col-action {
+    width: 5%;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.remove-btn {
+    background: transparent;
+    border: none;
+    color: #ef4444; /* red-500 */
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    opacity: 0.5;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.remove-btn:hover {
+    opacity: 1;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.add-row-wrapper {
+    margin-top: 15px;
+}
+
+.add-row-btn {
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    color: var(--text-muted);
+    padding: 10px;
+    width: 100%;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.add-row-btn:hover {
+    background: var(--table-header-bg);
+    color: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.invoice-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 50px;
+}
+
+.payment-info {
+    width: 50%;
+}
+
+.payment-info h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.payment-info p {
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+    display: flex;
+}
+
+.payment-info .label {
+    color: var(--text-muted);
+    width: 120px;
+    display: inline-block;
+}
+
+.totals {
+    width: 35%;
+    background: var(--table-header-bg);
+    padding: 25px;
+    border-radius: var(--radius);
+}
+
+.total-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.grand-total {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 0;
+}
+
+.invoice-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+    position: relative;
+}
+
+.watermark {
+    position: absolute;
+    bottom: -10px;
+    right: 0;
+    font-size: 4rem;
+    font-weight: 800;
+    color: var(--text-main);
+    opacity: 0.03;
+    pointer-events: none;
+}
+
+/* Print/PDF Layout overrides */
+/* html2pdf uses standard styling of the preview element. So we enforce styling that looks perfect in A4. */
+.pdf-mode {
+    width: 800px; /* Enforcing A4-like proportional width */
+    padding: 40px !important;
+    background: white !important; /* Force white background for PDF */
+    color: black !important; /* Force black text */
+    box-shadow: none !important;
+}
+
+.pdf-mode * {
+    -webkit-print-color-adjust: exact !important;
+    color-adjust: exact !important;
+}
+
+.pdf-mode [contenteditable="true"] {
+    padding: 0;
+}
+
+.pdf-mode [contenteditable="true"]:hover {
+    background: transparent;
+}
